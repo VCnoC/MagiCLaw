@@ -18,7 +18,7 @@ mkdir -p "$CONFIG_DIR/skills"
 
 # 打印启动信息
 echo ""
-echo "🦞 OpenClaw Docker Container"
+echo "✨ magiclaw Docker Container"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo "配置目录: $CONFIG_DIR"
 echo "日志目录: $CONFIG_DIR/logs"

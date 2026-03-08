@@ -1,15 +1,15 @@
 # 🔷 飞书机器人配置指南
 
-本文档详细介绍如何配置 OpenClaw 的飞书消息渠道。
+本文档详细介绍如何配置 magiclaw 的飞书消息渠道。
 
 ## 📋 前置要求
 
-- 已安装 OpenClaw（运行 `install.sh` 完成安装）
+- 已安装 magiclaw（运行 `install.sh` 完成安装，底层命令仍为 `openclaw`）
 - 飞书账号（个人账号即可，无需企业认证）
 
 ## ✨ 特性说明
 
-OpenClaw 飞书渠道具有以下特性：
+magiclaw 飞书渠道具有以下特性：
 
 - ✅ **无需公网服务器** - 使用 WebSocket 长连接模式
 - ✅ **无需企业认证** - 个人账号即可创建"企业自建应用"
@@ -23,7 +23,7 @@ OpenClaw 飞书渠道具有以下特性：
 1. 访问 [飞书开放平台](https://open.feishu.cn/)
 2. 登录后点击右上角「创建应用」
 3. 选择「企业自建应用」（个人账号也可以创建）
-4. 填写应用名称（如 "OpenClaw"）和描述
+4. 填写应用名称（如 "magiclaw"）和描述
 
 ### 第二步：添加机器人能力
 
@@ -64,7 +64,7 @@ OpenClaw 飞书渠道具有以下特性：
 
 > 💡 内部应用通常会自动审核通过，无需等待。
 
-### 第六步：在 OpenClaw 中配置飞书
+### 第六步：在 magiclaw 中配置飞书
 
 运行配置菜单：
 
@@ -79,7 +79,7 @@ bash ~/.openclaw/config-menu.sh
 
 ### 第七步：配置事件订阅（长连接）
 
-> ⚠️ **重要**: 此步骤需要 OpenClaw 服务已启动，否则无法保存长连接设置。
+> ⚠️ **重要**: 此步骤需要 magiclaw 服务已启动，否则无法保存长连接设置。
 
 1. 回到飞书开放平台，进入应用详情
 2. 点击左侧菜单「事件与回调」
@@ -142,7 +142,7 @@ bash ~/.openclaw/config-menu.sh
 
 ### Q: 长连接保存失败？
 
-**A**: 确保 OpenClaw 服务已启动。飞书后台需要检测到客户端连接才能保存长连接设置。
+**A**: 确保 magiclaw 服务已启动。飞书后台需要检测到客户端连接才能保存长连接设置。
 
 ```bash
 # 启动服务
@@ -205,7 +205,7 @@ openclaw config set channels.feishu.domain "lark"
 
 - [飞书开放平台](https://open.feishu.cn/)
 - [飞书开放平台文档](https://open.feishu.cn/document/)
-- [OpenClaw 主仓库](https://github.com/openclaw/openclaw)
+- [OpenClaw 主仓库](https://github.com/openclaw/openclaw) （magiclaw 当前基于其构建）
 - [安装工具仓库](https://github.com/miaoxworld/OpenClawInstaller)
 
 ---

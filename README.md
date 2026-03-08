@@ -1,4 +1,4 @@
-# 🦞 OpenClaw 一键部署工具
+# ✨ magiclaw 一键部署工具
 
 <p align="center">
   <img src="https://img.shields.io/badge/Version-1.0.0-blue.svg" alt="Version">
@@ -6,10 +6,10 @@
   <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License">
 </p>
 
-> 🚀 一键部署你的私人 AI 助手 OpenClaw，支持多平台多模型配置
+> 🚀 一键部署你的私人 AI 助手 magiclaw，支持多平台多模型配置
 
 <p align="center">
-  <img src="photo/menu.png" alt="OpenClaw 配置中心" width="600">
+  <img src="photo/menu.png" alt="magiclaw 配置中心" width="600">
 </p>
 
 ## 📖 目录
@@ -35,13 +35,13 @@
 
 ## 🚀 快速开始
 
-### 🖥️ 桌面版 OpenClaw Manager（推荐）
+### 🖥️ 桌面版 magiclaw Manager（推荐）
 
-如果你更喜欢图形界面，推荐使用 **OpenClaw Manager** 桌面应用：
+如果你更喜欢图形界面，推荐使用 **magiclaw Manager** 桌面应用：
 
 <p align="center">
   <a href="https://github.com/miaoxworld/openclaw-manager">
-    <img src="https://img.shields.io/badge/下载桌面版-OpenClaw%20Manager-blue?style=for-the-badge&logo=github" alt="Download">
+    <img src="https://img.shields.io/badge/下载桌面版-magiclaw%20Manager-blue?style=for-the-badge&logo=github" alt="Download">
   </a>
 </p>
 
@@ -50,7 +50,7 @@
 - 🔧 **可视化配置** - AI 模型、消息渠道一键配置
 - 💻 **跨平台** - 支持 macOS、Windows、Linux
 
-👉 **下载地址**: [github.com/miaoxworld/openclaw-manager](https://github.com/miaoxworld/openclaw-manager)
+👉 **下载地址**: [github.com/miaoxworld/openclaw-manager](https://github.com/miaoxworld/openclaw-manager)  （如后续有独立 `magiclaw` 管理端，可再替换）
 
 ---
 
@@ -62,10 +62,10 @@ curl -fsSL https://raw.githubusercontent.com/miaoxworld/OpenClawInstaller/main/i
 
 安装脚本会自动：
 1. 检测系统环境并安装依赖
-2. 安装 OpenClaw
+2. 安装 magiclaw（底层命令仍为 `openclaw`）
 3. 引导完成核心配置（AI模型、身份信息）
 4. 测试 API 连接
-5. **自动启动 OpenClaw 服务**
+5. **自动启动 magiclaw 服务**
 6. 可选打开配置菜单进行详细配置（渠道等）
 
 ### 方式二：手动安装
@@ -89,7 +89,7 @@ npm install -g openclaw
 
 安装完成后脚本会：
 1. **自动询问是否启动服务**（推荐选择 Y）
-2. 后台启动 OpenClaw Gateway
+2. 后台启动 magiclaw Gateway
 3. 可选打开配置菜单进行渠道配置
 
 如果需要后续管理：
@@ -157,7 +157,7 @@ curl -fsSL https://raw.githubusercontent.com/miaoxworld/OpenClawInstaller/main/c
 
 - API 连接测试
 - 渠道连接验证
-- OpenClaw 诊断工具
+- magiclaw 诊断工具
 
 ### 🧠 核心能力
 - **持久记忆** - 跨对话、跨平台的长期记忆
@@ -240,7 +240,7 @@ curl -fsSL https://raw.githubusercontent.com/miaoxworld/OpenClawInstaller/main/c
 
 > 📖 **详细文档**: 查看 [飞书机器人配置指南](docs/feishu-setup.md) 获取完整的配置说明和常见问题解答。
 
-> 💡 **无需公网服务器**：OpenClaw 使用飞书的 WebSocket 长连接模式接收事件，无需配置 Webhook 地址。
+> 💡 **无需公网服务器**：magiclaw 使用飞书的 WebSocket 长连接模式接收事件，无需配置 Webhook 地址。
 
 1. 访问 [飞书开放平台](https://open.feishu.cn/)
 2. 创建企业自建应用（个人账号即可，无需企业认证）
@@ -253,17 +253,17 @@ curl -fsSL https://raw.githubusercontent.com/miaoxworld/OpenClawInstaller/main/c
    - `im:message:send_as_bot` (发送消息)
    - `im:chat:readonly` (读取会话信息)
 6. 发布应用：版本管理与发布 → 创建版本 → 发布
-7. **在配置菜单中配置飞书**：输入 App ID 和 App Secret，启动 OpenClaw 服务
+7. **在配置菜单中配置飞书**：输入 App ID 和 App Secret，启动 magiclaw 服务
 8. 配置"事件订阅"（使用长连接）：
    - 进入：事件与回调 → 选择「**使用长连接接收事件**」
    - 添加事件：`im.message.receive_v1`（接收消息）
    - **无需填写 Webhook 地址**
-   - ⚠️ **注意**：需要 OpenClaw 服务已启动，才能保存长连接设置
+   - ⚠️ **注意**：需要 magiclaw 服务已启动，才能保存长连接设置
 9. 添加机器人到群组：群设置 → 群机器人 → 添加机器人
 
 ### 配置 WhatsApp
 
-> 💡 **无需 Business API**：OpenClaw 通过扫码登录你的 WhatsApp 账号，无需申请 Business API。
+> 💡 **无需 Business API**：magiclaw 通过扫码登录你的 WhatsApp 账号，无需申请 Business API。
 
 1. 在配置菜单中选择 `[3] 消息渠道配置` → `[3] WhatsApp`
 2. 系统会自动启用 WhatsApp 插件
@@ -331,10 +331,10 @@ openclaw backup
 
 ## 📋 配置说明
 
-OpenClaw 使用以下配置方式：
+magiclaw 使用以下配置方式：
 
 - **环境变量**: `~/.openclaw/env` - 存储 API Key 和 Base URL
-- **OpenClaw 配置**: `~/.openclaw/openclaw.json` - OpenClaw 内部配置（自动管理）
+- **magiclaw 配置**: `~/.openclaw/openclaw.json` - magiclaw 内部配置（自动管理，底层仍使用 OpenClaw 路径）
 - **命令行工具**: `openclaw config set` / `openclaw models set` 等
 
 > 💡 **注意**：配置主要通过安装向导或 `config-menu.sh` 完成，无需手动编辑配置文件
@@ -344,7 +344,7 @@ OpenClaw 使用以下配置方式：
 `~/.openclaw/env` 文件内容：
 
 ```bash
-# OpenClaw 环境变量配置
+# magiclaw 环境变量配置
 export ANTHROPIC_API_KEY=sk-ant-xxxxx
 export ANTHROPIC_BASE_URL=https://your-api-proxy.com  # 可选，自定义 API 地址
 
@@ -384,15 +384,15 @@ export OPENAI_BASE_URL=https://your-api-proxy.com/v1  # 可选
 
 ```
 ~/.openclaw/
-├── openclaw.json        # OpenClaw 核心配置
+├── openclaw.json        # magiclaw 核心配置
 ├── env                  # 环境变量 (API Key 等)
 ├── backups/             # 配置备份
-└── logs/                # 日志文件 (由 OpenClaw 管理)
+└── logs/                # 日志文件 (由 magiclaw 管理)
 ```
 
 ## 🛡️ 安全建议
 
-> ⚠️ **重要警告**：OpenClaw 需要完全的计算机权限，请务必注意安全！
+> ⚠️ **重要警告**：magiclaw 需要较高的计算机权限，请务必注意安全！
 
 ### 部署建议
 
@@ -469,7 +469,7 @@ npm update -g openclaw
 
 # 或使用配置菜单
 ./config-menu.sh
-# 选择 [7] 高级设置 → [7] 更新 OpenClaw
+# 选择 [7] 高级设置 → [7] 更新 magiclaw
 ```
 
 ### Q: 如何备份数据？
@@ -514,9 +514,9 @@ rm -rf ~/.openclaw
 
 - [OpenClaw 官网](https://clawd.bot)
 - [官方文档](https://clawd.bot/docs)
-- [🖥️ OpenClaw Manager 桌面版](https://github.com/miaoxworld/openclaw-manager) - 图形界面管理工具
+- [🖥️ magiclaw Manager 桌面版](https://github.com/miaoxworld/openclaw-manager) - 图形界面管理工具
 - [安装工具仓库](https://github.com/miaoxworld/OpenClawInstaller) - 命令行版本
-- [OpenClaw 主仓库](https://github.com/openclaw/openclaw)
+- [OpenClaw 主仓库](https://github.com/openclaw/openclaw) （magiclaw 当前基于其构建）
 - [社区讨论](https://github.com/miaoxworld/OpenClawInstaller/discussions)
 
 ---

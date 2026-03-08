@@ -1,5 +1,5 @@
 # ============================================================
-# OpenClaw Docker 镜像
+# magiclaw Docker 镜像
 # 
 # 构建: docker build -t openclaw .
 # 运行: docker run -d --name openclaw -v ~/.openclaw:/root/.openclaw openclaw
@@ -7,8 +7,8 @@
 
 FROM node:22-alpine
 
-LABEL maintainer="OpenClaw Community"
-LABEL description="OpenClaw - Your Personal AI Assistant"
+LABEL maintainer="magiclaw Community"
+LABEL description="magiclaw - Your Personal AI Assistant"
 LABEL version="1.0.0"
 
 # 安装基础依赖
@@ -26,7 +26,7 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 # 创建工作目录
 WORKDIR /app
 
-# 安装 OpenClaw
+# 安装 magiclaw
 RUN npm install -g openclaw@latest
 
 # 创建配置目录

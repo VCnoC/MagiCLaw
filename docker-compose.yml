@@ -1,5 +1,5 @@
 # ============================================================
-# OpenClaw Docker Compose 配置
+# magiclaw Docker Compose 配置
 # 
 # 使用方法:
 #   1. 复制 examples/config.example.yaml 到 ~/.openclaw/config.yaml

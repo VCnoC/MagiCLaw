@@ -2,7 +2,7 @@
 #
 # ╔═══════════════════════════════════════════════════════════════════════════╗
 # ║                                                                           ║
-# ║   🦞 OpenClaw 一键部署脚本 v1.0.0                                          ║
+# ║   ✨ magiclaw 一键部署脚本 v1.0.0                                          ║
 # ║   智能 AI 助手部署工具 - 支持多平台多模型                                    ║
 # ║                                                                           ║
 # ║   GitHub: https://github.com/miaoxworld/OpenClawInstaller                 ║
@@ -58,7 +58,7 @@ print_banner() {
     ╚██████╔╝██║     ███████╗██║ ╚████║╚██████╗███████╗██║  ██║╚███╔███╔╝
      ╚═════╝ ╚═╝     ╚══════╝╚═╝  ╚═══╝ ╚═════╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝   
                                                                          
-              🦞 智能 AI 助手一键部署工具 v1.0.0 🦞
+              ✨ magiclaw 智能 AI 助手一键部署工具 v1.0.0 ✨
     
 EOF
     echo -e "${NC}"
@@ -272,7 +272,7 @@ install_dependencies() {
     install_nodejs
 }
 
-# ================================ OpenClaw 安装 ================================
+# ================================ magiclaw 安装 ================================
 
 create_directories() {
     log_step "创建配置目录..."
@@ -283,12 +283,12 @@ create_directories() {
 }
 
 install_openclaw() {
-    log_step "安装 OpenClaw..."
+    log_step "安装 magiclaw..."
     
     # 检查是否已安装
     if check_command openclaw; then
         local current_version=$(openclaw --version 2>/dev/null || echo "unknown")
-        log_warn "OpenClaw 已安装 (版本: $current_version)"
+        log_warn "magiclaw 已安装 (版本: $current_version)"
         if ! confirm "是否重新安装/更新？"; then
             init_openclaw_config
             return 0
@@ -296,22 +296,22 @@ install_openclaw() {
     fi
     
     # 使用 npm 全局安装
-    log_info "正在从 npm 安装 OpenClaw..."
+    log_info "正在从 npm 安装 magiclaw..."
     npm install -g openclaw@$OPENCLAW_VERSION --unsafe-perm
     
     # 验证安装
     if check_command openclaw; then
-        log_info "OpenClaw 安装成功: $(openclaw --version 2>/dev/null || echo 'installed')"
+        log_info "magiclaw 安装成功: $(openclaw --version 2>/dev/null || echo 'installed')"
         init_openclaw_config
     else
-        log_error "OpenClaw 安装失败"
+        log_error "magiclaw 安装失败"
         exit 1
     fi
 }
 
-# 初始化 OpenClaw 配置
+# 初始化 magiclaw 配置
 init_openclaw_config() {
-    log_step "初始化 OpenClaw 配置..."
+    log_step "初始化 magiclaw 配置..."
     
     local OPENCLAW_DIR="$HOME/.openclaw"
     
@@ -342,16 +342,16 @@ init_openclaw_config() {
     fi
 }
 
-# 配置 OpenClaw 使用的 AI 模型和 API Key
+# 配置 magiclaw 使用的 AI 模型和 API Key
 configure_openclaw_model() {
-    log_step "配置 OpenClaw AI 模型..."
+    log_step "配置 magiclaw AI 模型..."
     
     local env_file="$HOME/.openclaw/env"
     local openclaw_json="$HOME/.openclaw/openclaw.json"
     
     # 创建环境变量文件
     cat > "$env_file" << EOF
-# OpenClaw 环境变量配置
+# magiclaw 环境变量配置
 # 由安装脚本自动生成: $(date '+%Y-%m-%d %H:%M:%S')
 EOF
 
@@ -753,7 +753,7 @@ add_env_to_shell() {
         # 检查是否已添加
         if ! grep -q "source.*openclaw/env" "$shell_rc" 2>/dev/null; then
             echo "" >> "$shell_rc"
-            echo "# OpenClaw 环境变量" >> "$shell_rc"
+            echo "# magiclaw 环境变量" >> "$shell_rc"
             echo "[ -f \"$env_file\" ] && source \"$env_file\"" >> "$shell_rc"
             log_info "环境变量已添加到: $shell_rc"
         fi
@@ -762,14 +762,14 @@ add_env_to_shell() {
 
 # ================================ 配置向导 ================================
 
-# create_default_config 已移除 - OpenClaw 使用 openclaw.json 和环境变量
+# create_default_config 已移除 - magiclaw 仍使用 openclaw.json 和环境变量
 
 run_onboard_wizard() {
     log_step "运行配置向导..."
     
     echo ""
     echo -e "${PURPLE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-    echo -e "${WHITE}           🧙 OpenClaw 核心配置向导${NC}"
+    echo -e "${WHITE}           🪄 magiclaw 核心配置向导${NC}"
     echo -e "${PURPLE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
     echo ""
     
@@ -784,7 +784,7 @@ run_onboard_wizard() {
         
         # 显示当前模型配置
         if check_command openclaw; then
-            echo -e "${CYAN}当前 OpenClaw 配置:${NC}"
+            echo -e "${CYAN}当前 magiclaw 配置:${NC}"
             openclaw models status 2>/dev/null | head -10 || true
             echo ""
         fi
@@ -828,7 +828,7 @@ run_onboard_wizard() {
     # AI 配置
     if [ "$skip_ai_config" = false ]; then
         setup_ai_provider
-        # 先配置 OpenClaw（设置环境变量和自定义 provider），然后再测试
+        # 先配置 magiclaw（设置环境变量和自定义 provider），然后再测试
         configure_openclaw_model
         test_api_connection
     else
@@ -1143,7 +1143,7 @@ test_api_connection() {
     [ -f "$env_file" ] && source "$env_file"
     
     if ! check_command openclaw; then
-        echo -e "${YELLOW}OpenClaw 未安装，跳过测试${NC}"
+        echo -e "${YELLOW}magiclaw 未安装，跳过测试${NC}"
         return 0
     fi
     
@@ -1205,7 +1205,7 @@ test_api_connection() {
         # 注意：只匹配真正的错误，排除正常日志
         if [ $exit_code -eq 0 ] && ! echo "$filtered_result" | grep -qiE "^error:|api error|401|403|Unknown model|超时|Incorrect API|authentication failed"; then
             test_passed=true
-            echo -e "${GREEN}✓ OpenClaw AI 测试成功！${NC}"
+            echo -e "${GREEN}✓ magiclaw AI 测试成功！${NC}"
             echo ""
             # 显示 AI 响应（过滤掉空行和系统日志）
             local ai_response=$(echo "$display_result" | grep -v "^$" | grep -v "\[plugins\]" | grep -v "Doctor" | grep -v "^│" | grep -v "^◇" | head -5)
@@ -1215,7 +1215,7 @@ test_api_connection() {
             fi
         else
             retry_count=$((retry_count + 1))
-            echo -e "${RED}✗ OpenClaw AI 测试失败 (退出码: $exit_code)${NC}"
+            echo -e "${RED}✗ magiclaw AI 测试失败 (退出码: $exit_code)${NC}"
             echo ""
             
             # 显示过滤后的错误信息（排除正常日志）
@@ -1331,7 +1331,7 @@ setup_daemon() {
 setup_systemd() {
     cat > /tmp/openclaw.service << EOF
 [Unit]
-Description=OpenClaw AI Assistant
+Description=magiclaw AI Assistant
 After=network.target
 
 [Service]
@@ -1394,7 +1394,7 @@ print_success() {
     echo -e "${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
     echo ""
     echo -e "${WHITE}配置目录:${NC}"
-    echo "  OpenClaw 配置: ~/.openclaw/"
+    echo "  magiclaw 配置: ~/.openclaw/"
     echo "  环境变量配置: ~/.openclaw/env"
     echo ""
     echo -e "${CYAN}常用命令:${NC}"
@@ -1410,11 +1410,11 @@ print_success() {
     echo ""
 }
 
-# 启动 OpenClaw Gateway 服务
+# 启动 magiclaw Gateway 服务
 start_openclaw_service() {
     echo ""
     echo -e "${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-    echo -e "${WHITE}           🚀 启动 OpenClaw 服务${NC}"
+    echo -e "${WHITE}           🚀 启动 magiclaw 服务${NC}"
     echo -e "${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
     echo ""
     
@@ -1428,7 +1428,7 @@ start_openclaw_service() {
     # 使用端口检测判断是否已有服务在运行（更可靠）
     local existing_pid=$(lsof -ti :18789 2>/dev/null | head -1)
     if [ -n "$existing_pid" ]; then
-        log_warn "OpenClaw Gateway 已在运行 (PID: $existing_pid)"
+        log_warn "magiclaw Gateway 已在运行 (PID: $existing_pid)"
         echo ""
         if confirm "是否重启服务？" "y"; then
             openclaw gateway stop 2>/dev/null || true
@@ -1465,14 +1465,14 @@ start_openclaw_service() {
     if [ -n "$gateway_pid" ]; then
         echo ""
         echo -e "${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-        echo -e "${GREEN}           ✓ OpenClaw Gateway 已启动！(PID: $gateway_pid)${NC}"
+        echo -e "${GREEN}           ✓ magiclaw Gateway 已启动！(PID: $gateway_pid)${NC}"
         echo -e "${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
         echo ""
         echo -e "  ${CYAN}查看状态:${NC} openclaw gateway status"
         echo -e "  ${CYAN}查看日志:${NC} tail -f /tmp/openclaw-gateway.log"
         echo -e "  ${CYAN}停止服务:${NC} openclaw gateway stop"
         echo ""
-        log_info "OpenClaw 现在可以接收消息了！"
+        log_info "magiclaw 现在可以接收消息了！"
     else
         log_error "Gateway 启动失败"
         echo ""
@@ -1557,7 +1557,7 @@ run_config_menu() {
 main() {
     print_banner
     
-    echo -e "${YELLOW}⚠️  警告: OpenClaw 需要完全的计算机权限${NC}"
+    echo -e "${YELLOW}⚠️  警告: magiclaw 需要较高的计算机权限${NC}"
     echo -e "${YELLOW}    不建议在主要工作电脑上安装，建议使用专用服务器或虚拟机${NC}"
     echo ""
     
@@ -1577,7 +1577,7 @@ main() {
     print_success
     
     # 询问是否启动服务
-    if confirm "是否现在启动 OpenClaw 服务？" "y"; then
+    if confirm "是否现在启动 magiclaw 服务？" "y"; then
         start_openclaw_service
     else
         echo ""
@@ -1589,10 +1589,10 @@ main() {
     # 推荐桌面版
     echo ""
     echo -e "${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-    echo -e "${WHITE}           🖥️ 推荐：OpenClaw Manager 桌面版${NC}"
+    echo -e "${WHITE}           🖥️ 推荐：magiclaw Manager 桌面版${NC}"
     echo -e "${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
     echo ""
-    echo -e "${WHITE}如果你更喜欢图形界面，推荐下载 OpenClaw Manager 桌面应用：${NC}"
+    echo -e "${WHITE}如果你更喜欢图形界面，推荐下载 magiclaw Manager 桌面应用：${NC}"
     echo ""
     echo -e "  🎨 ${CYAN}现代化 UI${NC} - 基于 Tauri 2.0 + React + Rust 构建"
     echo -e "  📊 ${CYAN}实时监控${NC} - 仪表盘查看服务状态、内存、运行时间"
@@ -1623,7 +1623,7 @@ main() {
     fi
     
     echo ""
-    echo -e "${GREEN}🦞 OpenClaw 安装完成！祝你使用愉快！${NC}"
+    echo -e "${GREEN}✨ magiclaw 安装完成！祝你使用愉快！${NC}"
     echo ""
 }
 
